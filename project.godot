@@ -1,0 +1,15 @@
+; Engine configuration file.
+; Demo and test project of the godot-springbone-rigkit addon (addons/springbone_rigkit).
+
+config_version=5
+
+[application]
+
+config/name="godot-springbone-rigkit"
+config/description="SpringBoneSimulator3D chains and colliders from a JSON config, with inertia and reset."
+run/main_scene="res://demo/demo.tscn"
+config/features=PackedStringArray("4.7")
+
+[rendering]
+
+renderer/rendering_method="forward_plus"

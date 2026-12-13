@@ -1,0 +1,29 @@
+{
+  "_doc": "Spring setup of the demo figure (demo/demo_figure.gd). Lengths in metres. Colliders are bone-local, +Y along the bone. Values: see README, 'Tuned values'.",
+  "chains": [
+    {
+      "name": "skirt",
+      "root": "^skirt_c\\d+_1$",
+      "member": "^skirt_c\\d+_\\d+$",
+      "stiffness": [2.0, 0.9],
+      "drag": 0.6,
+      "gravity": 0.4,
+      "radius": 0.015,
+      "end_length": 0.1,
+      "center": "node",
+      "axis": "all",
+      "inertia": 0.05,
+      "inertia_max": 0.6,
+      "colliders": ["thigh_l", "thigh_r", "shin_l", "shin_r", "knee_l", "knee_r", "floor"]
+    }
+  ],
+  "colliders": [
+    { "name": "thigh_l", "bone": "LeftUpLeg", "shape": "capsule", "radius": 0.065, "height": 0.57, "offset": [0, 0.22, 0] },
+    { "name": "thigh_r", "bone": "RightUpLeg", "shape": "capsule", "radius": 0.065, "height": 0.57, "offset": [0, 0.22, 0] },
+    { "name": "shin_l", "bone": "LeftLeg", "shape": "capsule", "radius": 0.05, "height": 0.52, "offset": [0, 0.21, 0] },
+    { "name": "shin_r", "bone": "RightLeg", "shape": "capsule", "radius": 0.05, "height": 0.52, "offset": [0, 0.21, 0] },
+    { "name": "knee_l", "bone": "LeftLeg", "shape": "sphere", "radius": 0.065 },
+    { "name": "knee_r", "bone": "RightLeg", "shape": "sphere", "radius": 0.065 },
+    { "name": "floor", "shape": "plane", "offset": [0, 0.01, 0] }
+  ]
+}

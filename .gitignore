@@ -1,0 +1,10 @@
+# Godot
+.godot/
+*.import
+*.tmp
+# outputs of tools/measure.gd and scripts/make_figures.py inputs
+out/
+# Python
+__pycache__/
+*.pyc
+.venv/
