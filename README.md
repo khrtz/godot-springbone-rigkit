@@ -8,9 +8,15 @@ Godot 4.7 の `SpringBoneSimulator3D` を、JSON の設定からスカートや�
 ![Godot 4.7](https://img.shields.io/badge/Godot-4.7-478cbf?style=flat-square)
 ![GDScript](https://img.shields.io/badge/GDScript-addon-8a8f98?style=flat-square)
 
-![手続きで作った人型のスカート。左は脚の当たり判定なし、右はあり。上から見た 4 段目の節の輪と、脚の断面。グラフは見本のコースでの、脚に入った節の最大の深さ。当たり判定なしは歩きで 5.4 cm、走りで 6.4 cm、ありは全区間で 0 cm](docs/images/hero_penetration.png)
+![走っている見本の人型。左は脚の当たり判定なしで、スカートの節が脚に入り込み、入った節が赤い。右はありで、節が脚の外へ押し出されている](docs/images/hero_3d.png)
 
-<sub>見本の人型（円柱の脚、スカート 12 本 × 5 節）を、Godot 4.7 の headless・30 fps 固定で歩かせて測ったもの。左の 2 枚は t = 3.02 秒の 4 段目の節を上から見た図で、白抜きの点が脚の中に入った節。作り直しは `python scripts/make_figures.py`。</sub>
+![歩きから走りまでの 2.5 秒。左は当たり判定なし、右はあり](docs/images/hero_3d.gif)
+
+<sub>見本の人型（円柱の脚、スカート 12 本 × 5 節）を Godot 4.7 の headless・30 fps 固定で動かし、毎コマの節と脚の位置を書き出して Blender（`-b`、EEVEE）で描いたもの。赤い球が脚の中に入った節。人型は体の座標で描いている（進む動きは取り除いてある）。胴は目印だけで、短く描いている。作り直しは `python scripts/make_render.py`。</sub>
+
+![グラフは見本のコースでの、脚に入った節の最大の深さ。当たり判定なしは歩きで 5.4 cm、走りで 6.4 cm、ありは全区間で 0 cm。左の 2 枚は上から見た 4 段目の節の輪と脚の断面](docs/images/hero_penetration.png)
+
+<sub>同じ実行の数値。左の 2 枚は t = 3.02 秒の 4 段目の節を上から見た図で、白抜きの点が脚の中に入った節。作り直しは `python scripts/make_figures.py`。</sub>
 
 ---
 
@@ -235,6 +241,15 @@ python scripts/make_figures.py --godot <godot の実行ファイル>
 
 Godot を headless で動かし（窓を出さない）、`out/figdata/` に CSV を残して `docs/images/` の 4 枚を描きます。
 
+3D の絵（`hero_3d.png`、`hero_3d.gif`）は Blender（5.1 で確かめた）と Pillow で作ります。
+
+```bash
+pip install pillow matplotlib
+python scripts/make_render.py --godot <godot の実行ファイル> --blender <blender の実行ファイル>
+```
+
+Godot の headless で 1.5〜7.5 秒の毎コマを `out/render/*.json` に書き出し（`tools/measure.gd --record`）、Blender をバックグラウンド（`-b`）で動かして EEVEE で描き、文字を足します。
+
 ## ライセンス
 
 MIT（[LICENSE](LICENSE)）。モデル・学習済みの重み・外部のデータは使っていません。見本の人型とスカートはスクリプトで作っています。
@@ -244,3 +259,5 @@ MIT（[LICENSE](LICENSE)）。モデル・学習済みの重み・外部のデ�
 | Godot Engine 4.7 | 実行・テスト | MIT |
 | matplotlib | 図の作成（任意） | matplotlib License（PSF 型） |
 | NumPy | 図の作成（任意） | BSD-3-Clause |
+| Blender | 3D の絵の作成（任意、ツールとして使うだけ） | GPL-2.0-or-later（描いた絵には及ばない） |
+| Pillow | 3D の絵の文字と GIF（任意） | MIT-CMU（HPND） |

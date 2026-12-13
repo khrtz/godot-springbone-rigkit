@@ -69,6 +69,7 @@ def read_csv(p: Path) -> dict[str, list]:
 
 def collect(godot: str) -> dict:
     OUT.mkdir(parents=True, exist_ok=True)
+    (OUT.parent / ".gdignore").touch()   # keep Godot from importing the outputs
     rep = {}
     rep["with"] = run(godot, 30, "--csv", str(OUT / "with.csv"))
     rep["without"] = run(godot, 30, "--no-colliders", "--csv", str(OUT / "without.csv"))
